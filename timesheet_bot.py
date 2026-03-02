@@ -18,12 +18,11 @@ def fill_day_entries(page, entries):
         page.select_option(f"#TimeOutAMPM{i}", out_ampm)
 
         page.keyboard.press("Tab")
-        page.wait_for_timeout(400)
-
+        page.wait_for_timeout(100)
 
 def save_and_close(page):
     page.keyboard.press("Tab")
-    page.wait_for_timeout(800)
+    page.wait_for_timeout(100)
 
     page.locator("text=Save & Exit").last.click()
     page.wait_for_selector("#TimeIn1", state="detached")
@@ -39,9 +38,12 @@ with sync_playwright() as p:
 
     page.get_by_label("UCR NetID").fill(username)
     page.get_by_label("Password").fill(password)
+
     page.get_by_role("button", name="Sign In").click()
 
     print("Approve Duo on your phone...")
+    page.get_by_role("button", name="No, other people use this device").click()
+
     page.wait_for_url("**timesheet.ucr.edu**")
     print("Login complete!")
 
@@ -87,7 +89,7 @@ with sync_playwright() as p:
     save_button = page.get_by_role("link", name="Save")
     save_button.click()
 
-    page.wait_for_timeout(1500)
+    page.wait_for_timeout(100)
 
     main_menu = page.get_by_role("link", name="Main Menu")
     main_menu.wait_for(state="visible")
